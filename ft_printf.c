@@ -14,6 +14,9 @@
 #include <limits.h>
 #include <stdio.h>
 
+#include <unistd.h>
+#include <limits.h>
+
 int	ft_printf(const char *format, ...)
 {
 	int	count;
@@ -23,9 +26,12 @@ int	ft_printf(const char *format, ...)
 		return (-1);
 	while (*format)
 	{
-		write(1, format, 1);
-		format++;
+		if (count == INT_MAX)
+			return (-1);
+		if (write(1, format, 1) == -1)
+			return (-1);
 		count++;
+		format++;
 	}
 	return (count);
 }
