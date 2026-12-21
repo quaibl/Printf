@@ -13,26 +13,27 @@
 #include <unistd.h>
 #include <limits.h>
 #include <stdio.h>
-
-#include <unistd.h>
-#include <limits.h>
+#include <stdarg.h>
 
 int	ft_printf(const char *format, ...)
 {
-	int	count;
+	va_list	args;
+	int		count;
 
 	count = 0;
 	if (!format)
 		return (-1);
+	va_start(args, format);
 	while (*format)
 	{
 		if (count == INT_MAX)
 			return (-1);
-		if (write(1, format, 1) == -1)
+		if (write(1, format, 1) != 1)
 			return (-1);
-		count++;
 		format++;
+		count++;
 	}
+	va_end(args);
 	return (count);
 }
 
