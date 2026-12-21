@@ -14,6 +14,8 @@
 
 static int	handle_format(char specifier, va_list *args)
 {
+	if (specifier == 'd')
+		return (ft_putnbr(va_arg(*args, unsigned int)));
 	if (specifier == 'c')
 		return (ft_putchar(va_arg(*args, int)));
 	if (specifier == 's')
@@ -119,11 +121,12 @@ int	ft_printf(const char *format, ...)
 }
  */
 
-/* #include <stdio.h>
+#include <stdio.h>
 
 int	main(void)
 {
 	ft_printf("Hello %c!\n", 'A');
 	ft_printf("%s!\n", "I love my school");
+	ft_printf("%d\n", 42);
 	return (0);
-} */
+}
