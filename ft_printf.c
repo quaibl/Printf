@@ -1,0 +1,43 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mquaibl <mquaibl@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-21 09:21:11 by mquaibl           #+#    #+#             */
+/*   Updated: 2026-12-21 09:21:11 by mquaibl          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <unistd.h>
+#include <limits.h>
+#include <stdio.h>
+
+int	ft_printf(const char *format, ...)
+{
+	int count;
+
+	count = 0;
+	while (format[count])
+	{
+		write(1, &format[count], 1);
+		count++;
+	}
+	return (count);
+}
+
+int	main(void)
+{
+	int count;
+
+	count = 0;
+	ft_printf("Hello");
+	count = ft_printf("Hello");
+	printf("%d\n", count);
+	ft_printf("42");
+	ft_printf("");
+	ft_printf("Hello\n");
+	ft_printf("ABC\0DEF");
+	return (0);
+}
