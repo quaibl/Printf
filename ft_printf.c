@@ -16,12 +16,15 @@
 
 int	ft_printf(const char *format, ...)
 {
-	int count;
+	int	count;
 
 	count = 0;
-	while (format[count])
+	if (!format)
+		return (-1);
+	while (*format)
 	{
-		write(1, &format[count], 1);
+		write(1, format, 1);
+		format++;
 		count++;
 	}
 	return (count);
