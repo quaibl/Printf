@@ -19,6 +19,7 @@ int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	int		count;
+	char	c;
 
 	count = 0;
 	if (!format)
@@ -27,11 +28,22 @@ int	ft_printf(const char *format, ...)
 	while (*format)
 	{
 		if (count == INT_MAX)
-			return (-1);
-		if (write(1, format, 1) != 1)
-			return (-1);
-		format++;
-		count++;
+			return (va_end(args), -1);
+		if (*format == '%' && *(format + 1) == 'c')
+		{
+			c = va_arg(args, int);
+			if (write(1, &c, 1) != 1)
+				return (va_end(args), -1);
+			count++;
+			format += 2;
+		}
+		else
+		{
+			if (write(1, format, 1) != 1)
+				return (va_end(args), -1);
+			count++;
+			format++;
+		}
 	}
 	va_end(args);
 	return (count);
@@ -39,15 +51,6 @@ int	ft_printf(const char *format, ...)
 
 int	main(void)
 {
-	int count;
-
-	count = 0;
-	ft_printf("Hello");
-	count = ft_printf("Hello");
-	printf("%d\n", count);
-	ft_printf("42");
-	ft_printf("");
-	ft_printf("Hello\n");
-	ft_printf("ABC\0DEF");
+	ft_printf("Hello %c!", 'A');
 	return (0);
 }
