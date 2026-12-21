@@ -15,11 +15,30 @@
 #include <stdio.h>
 #include <stdarg.h>
 
+int	print_string(char *str)
+{
+	int	count;
+
+	count = 0;
+	if (!str)
+		str = "(null)";
+	while (*str)
+	{
+		if (write(1, str, 1) != 1)
+			return (-1);
+		str++;
+		count++;
+	}
+	return (count);
+}
+
 int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	int		count;
+	int		len;
 	char	c;
+	char	*str;
 
 	count = 0;
 	if (!format)
@@ -33,6 +52,14 @@ int	ft_printf(const char *format, ...)
 		{
 			c = va_arg(args, int);
 			if (write(1, &c, 1) != 1)
+				return (va_end(args), -1);
+			count++;
+			format += 2;
+		}
+		else if (*format == '%' && *(format + 1) == 's')
+		{
+			str = va_arg(args, char *);
+			if (print_string(str) != 1)
 				return (va_end(args), -1);
 			count++;
 			format += 2;
@@ -51,6 +78,7 @@ int	ft_printf(const char *format, ...)
 
 int	main(void)
 {
-	ft_printf("Hello %c!", 'A');
+	ft_printf("Hello %c!\n", 'A');
+	ft_printf("%s!\n", "I love my school");
 	return (0);
 }
