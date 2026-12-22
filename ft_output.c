@@ -13,9 +13,9 @@
 
 int	ft_putchar(int c)
 {
-	char	ch;
+	unsigned char	ch;
 
-	ch = (char)c;
+	ch = (unsigned char)c;
 	if (write(1, &ch, 1) != 1)
 		return (-1);
 	return (1);
