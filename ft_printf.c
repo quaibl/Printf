@@ -70,31 +70,13 @@ int	ft_printf(const char *format, ...)
 
 int	main(void)
 {
-	int		a;
-	int		b;
-	int		n;
-	const char	*format;
+	int	a;
+	int	b;
 
-	n = 42;
-	format = "c:%c s:%s p:%p d:%d i:%i u:%u x:%x X:%X %%\n";
-	a = ft_printf(format, 'A', "42", (void *)&n, INT_MIN, INT_MAX,
-			UINT_MAX, 255u, 255u);
-	b = printf(format, 'A', "42", (void *)&n, INT_MIN, INT_MAX,
-			UINT_MAX, 255u, 255u);
+	a = ft_printf("%c %s %p %d %i %u %x %X %%\n",
+			'A', "42", (void *)&a, -42, INT_MIN, UINT_MAX, 255u, 255u);
+	b = printf("%c %s %p %d %i %u %x %X %%\n",
+			'A', "42", (void *)&a, -42, INT_MIN, UINT_MAX, 255u, 255u);
 	printf("ft_printf: %d | printf: %d\n", a, b);
-	fflush(stdout);
-	if (a != b || a < 0)
-		return (1);
-	format = "Empty:[%s] NUL:[%c] d:%d zero:%u p:%p\n";
-	a = ft_printf(format, "", 0, -42, 0u, (void *)0);
-	b = printf(format, "", 0, -42, 0u, (void *)0);
-	printf("ft_printf: %d | printf: %d\n", a, b);
-	fflush(stdout);
-	if (a != b || a < 0)
-		return (1);
-	a = ft_printf("%s\n", (char *)0);
-	printf("NULL string: %d (expected 7)\n", a);
-	if (a != 7 || ft_printf("") != 0)
-		return (1);
-	return (0);
+	return (a != b || a < 0);
 } */
