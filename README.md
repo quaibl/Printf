@@ -142,5 +142,3 @@ I used AI as a learning and review tool throughout this project:
 - To review my Git commits, identify bugs, discuss corrections and improve the code step by step.
 - To prepare and run tests for output, return values, edge cases and write failures.
 - To assist with the unsigned-character correction, the test example, documentation and preparation for peer evaluation.
-
-I developed the project progressively, starting with basic text output and adding conversions one at a time. The Git history shows this process. My goal was to understand, rebuild, test and extend the implementation, not just obtain a working result.
