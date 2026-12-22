@@ -14,12 +14,20 @@
 
 static int	handle_format(char specifier, va_list *args)
 {
-	if (specifier == 'd')
-		return (ft_putnbr(va_arg(*args, unsigned int)));
 	if (specifier == 'c')
 		return (ft_putchar(va_arg(*args, int)));
 	if (specifier == 's')
 		return (ft_putstr(va_arg(*args, char *)));
+	if (specifier == 'p')
+		return (ft_putptr(va_arg(*args, void *)));
+	if (specifier == 'd' || specifier == 'i')
+		return (ft_putnbr(va_arg(*args, int)));
+	if (specifier == 'u')
+		return (ft_putnbr_base(va_arg(*args, unsigned int), DEC, 10));
+	if (specifier == 'x')
+		return (ft_putnbr_base(va_arg(*args, unsigned int), HEX_LOW, 16));
+	if (specifier == 'X')
+		return (ft_putnbr_base(va_arg(*args, unsigned int), HEX_UP, 16));
 	if (specifier == '%')
 		return (ft_putchar('%'));
 	return (-1);
@@ -34,12 +42,7 @@ static int	parse_format(const char *format, va_list *args)
 	while (*format)
 	{
 		if (*format == '%')
-		{
-			format++;
-			if (!*format)
-				return (-1);
-			n = handle_format(*format, args);
-		}
+			n = handle_format(*++format, args);
 		else
 			n = ft_putchar(*format);
 		if (n < 0 || n > INT_MAX - count)
@@ -63,70 +66,12 @@ int	ft_printf(const char *format, ...)
 	return (count);
 }
 
-/* int	ft_printf(const char *format, ...)
-{
-	va_list	args;
-	int		count;
-	int		res;
-	char	c;
-	char	*str;
-
-	count = 0;
-	if (!format)
-		return (-1);
-	va_start(args, format);
-	while (*format)
-	{
-		if (count == INT_MAX)
-		{
-			va_end(args);
-			return (-1);
-		}
-		if (*format == '%' && *(format + 1) == 'c')
-		{
-			c = va_arg(args, int);
-			if (count == INT_MAX || write(1, &c, 1) != 1)
-			{
-				va_end(args);
-				return (-1);
-			}
-			count++;
-			format += 2;
-		}
-		else if (*format == '%' && *(format + 1) == 's')
-		{
-			str = va_arg(args, char *);
-			res = print_string(str);
-			if (res == -1 || res > INT_MAX - count)
-			{
-				va_end(args);
-				return (-1);
-			}
-			count += res;
-			format += 2;
-		}
-		else
-		{
-			if (write(1, format, 1) != 1)
-			{
-				va_end(args);
-				return (-1);
-			}
-			count++;
-			format++;
-		}
-	}
-	va_end(args);
-	return (count);
-}
- */
-
-#include <stdio.h>
+/* #include <stdio.h>
 
 int	main(void)
 {
 	ft_printf("Hello %c!\n", 'A');
 	ft_printf("%s!\n", "I love my school");
-	ft_printf("%d\n", 42);
+	ft_printf("%d\n", -42);
 	return (0);
-}
+} */

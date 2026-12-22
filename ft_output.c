@@ -15,7 +15,7 @@ int	ft_putchar(int c)
 {
 	char	ch;
 
-	ch = c;
+	ch = (char)c;
 	if (write(1, &ch, 1) != 1)
 		return (-1);
 	return (1);
@@ -30,10 +30,10 @@ int	ft_putstr(const char *s)
 		s = "(null)";
 	while (*s)
 	{
-		if (write(1, s, 1) != 1)
+		if (count == INT_MAX || ft_putchar(*s) == -1)
 			return (-1);
-		s++;
 		count++;
+		s++;
 	}
 	return (count);
 }

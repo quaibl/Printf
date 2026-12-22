@@ -11,39 +11,37 @@
 /* ************************************************************************** */
 #include "ft_printf.h"
 
-static int	ft_putnbr_recursive(long nb)
+int	ft_putnbr_base(uintmax_t n, const char *base, unsigned int radix)
 {
 	int	count;
 
 	count = 0;
-	if (nb >= 10)
+	if (n >= radix)
 	{
-		count = ft_putnbr_recursive(nb / 10);
-		if (count == -1)
+		count = ft_putnbr_base(n / radix, base, radix);
+		if (count < 0)
 			return (-1);
 	}
-	if (ft_putchar((nb % 10) + '0') == -1)
+	if (ft_putchar(base[n % radix]) < 0)
 		return (-1);
 	return (count + 1);
 }
 
 int	ft_putnbr(int n)
 {
-	long	nb;
-	int		count;
-	int		res;
+	unsigned int	magnitude;
+	int				count;
 
-	nb = n;
-	count = 0;
-	if (nb < 0)
+	magnitude = (unsigned int)n;
+	if (n < 0)
 	{
-		count = ft_putchar('-');
-		if (count == -1)
+		if (ft_putchar('-') < 0)
 			return (-1);
-		nb = -nb;
+		magnitude = 0u - magnitude;
+		count = ft_putnbr_base(magnitude, DEC, 10);
+		if (count < 0)
+			return (-1);
+		return (count + 1);
 	}
-	res = ft_putnbr_recursive(nb);
-	if (res == -1)
-		return (-1);
-	return (count + res);
+	return (ft_putnbr_base(magnitude, DEC, 10));
 }
