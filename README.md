@@ -51,25 +51,38 @@ int main(void)
 }
 ```
 
-If this example is saved in a temporary `test.c` file, compile and run it using:
+To try this example, create a temporary `test.c` file yourself. Neither `test.c` nor the generated `test` executable is included in the repository. Build the library, then compile and run the example:
 
 ```bash
+make
 cc -Wall -Wextra -Werror test.c libftprintf.a -o test
 ./test
+```
+
+When finished, remove the temporary files you created:
+
+```bash
+rm -f test.c test
 ```
 
 ### Test with the included main
 
 A commented test `main` is available at the end of `ft_printf.c`. It uses one simple example with all nine required conversions, a real pointer, signed and unsigned integers, and hexadecimal values. It displays the output of both functions and checks their return values. For more complete testing, also test empty strings, NUL characters, null pointers, integer limits and write failures.
 
-To use it, temporarily uncomment that test block in your local copy, then run:
+To use it, temporarily uncomment that test block in your local copy, then compile and run it. The compiler creates the `test` executable; it is not a file you need to download:
 
 ```bash
 cc -Wall -Wextra -Werror ft_printf.c ft_output.c ft_numbers.c ft_pointer.c -o test
 ./test
 ```
 
-Restore the comments after testing. Do not leave an active test `main` in the library or submit the temporary test files and executable.
+After testing, restore the comments in `ft_printf.c` and remove the generated executable:
+
+```bash
+rm -f test
+```
+
+Do not leave an active test `main` in the library or commit temporary test files or executables. `make fclean` removes the object files and `libftprintf.a`, not the test executable.
 
 ### Check the Norm
 
