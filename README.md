@@ -1,1 +1,140 @@
-# Printf
+*This activity has been created as part of the 42 curriculum by mquaibl.*
+
+# FT_PRINTF
+
+## Description
+
+This project recreates a part of the standard C function `printf`. Its goal is to learn variadic functions, format parsing, number conversion, and error handling.
+
+The function writes to standard output and returns the number of bytes printed, or `-1` on error. The project creates a static library named `libftprintf.a`.
+
+### Supported conversions
+
+| Specifier | Description | Argument type |
+|---|---|---|
+| `%c` | Character | `int` |
+| `%s` | String | `char *` |
+| `%p` | Pointer address | `void *` |
+| `%d`, `%i` | Signed decimal integer | `int` |
+| `%u` | Unsigned decimal integer | `unsigned int` |
+| `%x` | Lowercase hexadecimal | `unsigned int` |
+| `%X` | Uppercase hexadecimal | `unsigned int` |
+| `%%` | Percent sign | No argument |
+
+## Instructions
+
+### Build the library
+
+```bash
+make
+```
+
+This creates `libftprintf.a` in the project directory using `ar`.
+
+```bash
+make clean   # Remove object files
+make fclean  # Remove object files and the library
+make re      # Rebuild the library
+```
+
+### Use the library
+
+Include `ft_printf.h` in your C program.
+
+```c
+#include "ft_printf.h"
+
+int main(void)
+{
+    ft_printf("Hello %s! Number: %d, hex: %x\n", "42", -42, 255u);
+    return (0);
+}
+```
+
+If this example is saved in a temporary `test.c` file, compile and run it using:
+
+```bash
+cc -Wall -Wextra -Werror test.c libftprintf.a -o test
+./test
+```
+
+### Test with the included main
+
+A commented test `main` is available at the end of `ft_printf.c`. It displays the output of all required conversions side by side and checks the return values against the standard `printf`, including integer limits, a real pointer, a null pointer, an empty string, a NUL character and the literal percent sign. The null-string behavior is tested separately.
+
+To use it, temporarily uncomment that test block in your local copy, then run:
+
+```bash
+cc -Wall -Wextra -Werror ft_printf.c ft_output.c ft_numbers.c ft_pointer.c -o test
+./test
+```
+
+Restore the comments after testing. Do not leave an active test `main` in the library or submit the temporary test files and executable.
+
+### Check the Norm
+
+```bash
+norminette
+```
+
+## Project structure
+
+| File | Role |
+|---|---|
+| `ft_printf.c` | Variadic arguments, format parsing and conversion dispatch |
+| `ft_output.c` | Character and string output |
+| `ft_numbers.c` | Signed integers and generic number conversion |
+| `ft_pointer.c` | Pointer addresses |
+| `ft_printf.h` | Function prototypes, types and digit alphabets |
+| `Makefile` | Build and cleaning rules |
+
+## Algorithm and data structures
+
+### Format parsing
+
+The format string is read from left to right with a pointer. Ordinary characters are printed directly. A percent sign selects a conversion through `handle_format`.
+
+A `va_list` gives access to the variable arguments in order. The parser and dispatcher receive its address so that they work with the same argument list. `ft_printf` calls `va_end` after parsing, even if a helper returns an error.
+
+### Number conversion
+
+A single recursive function, `ft_putnbr_base`, is shared by decimal and hexadecimal conversions. Division moves to the higher digits, and the remainder selects a character from the digit alphabet. The digits are printed in the correct order when the recursive calls return.
+
+For signed integers, the negative sign is printed first. The magnitude is calculated using unsigned arithmetic to avoid signed overflow with `INT_MIN`.
+
+Pointer values are converted to `uintptr_t` and printed in lowercase hexadecimal after the `0x` prefix.
+
+### Error handling
+
+Each output helper returns a byte count or `-1`. Its result is checked before it is added to the total. The parser checks against `INT_MAX` to avoid signed overflow.
+
+### Why this design?
+
+The format string, the `va_list`, a byte counter and constant digit alphabets are sufficient for the required conversions. Recursion uses the call stack for the digits. No dynamic allocation, linked list or output buffer is needed.
+
+This design keeps parsing and output separate, reduces duplicate code and allows new number bases to be added with small changes. For a format string of length F and P printed bytes, the running time is O(F + P). The recursive stack grows with the number of digits.
+
+### Platform and scope
+
+The implementation follows the usual Linux glibc display of null strings as `(null)` and null pointers as `(nil)`. These representations are implementation choices; the C standard does not guarantee both of them.
+
+The project implements the mandatory conversions, without flags, field width or precision. A null format, an unsupported conversion or a trailing percent sign returns `-1` as a defensive choice. Passing missing arguments or arguments of the wrong type is undefined behavior.
+
+## Development approach
+
+The project was built step by step, starting with basic text output and then adding variadic arguments, character and string conversions, signed numbers, error handling, generic base conversion and pointers. The Git history shows this progression.
+
+## Resources
+
+- [printf — Linux manual](https://man7.org/linux/man-pages/man3/printf.3.html)
+- [stdarg — Variadic functions](https://man7.org/linux/man-pages/man3/stdarg.3.html)
+- [write — Linux manual](https://man7.org/linux/man-pages/man2/write.2.html)
+- [GNU Make manual](https://www.gnu.org/software/make/manual/)
+- [42 Norminette](https://github.com/42School/norminette)
+- [printfTester](https://github.com/Tripouille/printfTester) — optional community tests
+
+### AI Usage
+
+AI was used as a learning and review tool to explain variadic functions, number bases, pointers, recursion and error propagation. It provided reference code and Makefile examples, helped review the incremental Git commits, suggested corrections and test cases, and ran additional validation of the implementation.
+
+AI also assisted with the final unsigned-character correction, the commented test main and this README. The project was developed and debugged progressively, and the author is responsible for understanding, testing and explaining the submitted code.
