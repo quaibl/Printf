@@ -60,7 +60,7 @@ cc -Wall -Wextra -Werror test.c libftprintf.a -o test
 
 ### Test with the included main
 
-A commented test `main` is available at the end of `ft_printf.c`. It displays the output of all required conversions side by side and checks the return values against the standard `printf`, including integer limits, a real pointer, a null pointer, an empty string, a NUL character and the literal percent sign. The null-string behavior is tested separately.
+A commented test `main` is available at the end of `ft_printf.c`. It uses one simple example with all nine required conversions, a real pointer, signed and unsigned integers, and hexadecimal values. It displays the output of both functions and checks their return values. For more complete testing, also test empty strings, NUL characters, null pointers, integer limits and write failures.
 
 To use it, temporarily uncomment that test block in your local copy, then run:
 
@@ -135,6 +135,12 @@ The project was built step by step, starting with basic text output and then add
 
 ### AI Usage
 
-AI was used as a learning and review tool to explain variadic functions, number bases, pointers, recursion and error propagation. It provided reference code and Makefile examples, helped review the incremental Git commits, suggested corrections and test cases, and ran additional validation of the implementation.
+I used AI as a learning and review tool throughout this project:
 
-AI also assisted with the final unsigned-character correction, the commented test main and this README. The project was developed and debugged progressively, and the author is responsible for understanding, testing and explaining the submitted code.
+- To study variadic functions, argument types, number systems, recursion, pointers and error handling.
+- To explore algorithms, code examples and a reference implementation, and understand the reasons behind the design choices.
+- To review my Git commits, identify bugs, discuss corrections and improve the code step by step.
+- To prepare and run tests for output, return values, edge cases and write failures.
+- To assist with the unsigned-character correction, the test example, documentation and preparation for peer evaluation.
+
+I developed the project progressively, starting with basic text output and adding conversions one at a time. The Git history shows this process. My goal was to understand, rebuild, test and extend the implementation, not just obtain a working result.
